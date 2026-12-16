@@ -15,11 +15,13 @@ jobs:
         run: brew install xcodegen  # QuarkBox 的构建脚本依赖此工具
 
       - name: Build iOS project
+        env:
+          MARKETING_VERSION: "2.1.0"         # 补充版本号变量
+          CURRENT_PROJECT_VERSION: "1"       # 顺便补充构建号变量，防患未然
         run: |
           cd iOS
           chmod +x build-ios.sh
-          ./build-ios.sh  # 执行官方提供的构建脚本
-
+          ./build-ios.sh
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
