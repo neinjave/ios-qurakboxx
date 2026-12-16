@@ -50,7 +50,6 @@ xcodebuild \
   -configuration Release \
   -destination 'generic/platform=iOS' \
   -sdk iphoneos \
-  -arch arm64 \
   MARKETING_VERSION="$VERSION" \
   CURRENT_PROJECT_VERSION="$BUILD_NUM" \
   CODE_SIGNING_ALLOWED=NO \
