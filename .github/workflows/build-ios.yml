@@ -16,7 +16,7 @@ jobs:
 
       - name: Build iOS project
         run: |
-          cd ios
+          cd iOS
           chmod +x build-ios.sh
           ./build-ios.sh  # 执行官方提供的构建脚本
 
@@ -24,4 +24,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: QuarkBox-unsigned-ipa
-          path: ios/build/*.ipa  # 脚本默认的 IPA 输出路径
+          path: iOS/build/*.ipa  # 脚本默认的 IPA 输出路径
