@@ -9,11 +9,10 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
-RAW_VERSION="${QUARKBOX_VERSION:-}"
-if [[ -z "$RAW_VERSION" ]]; then
-  RAW_VERSION="$(grep -E '^\s*MARKETING_VERSION:' project.yml | head -n 1 | sed -E 's/.*:\s*"?([^" ]+)"?.*/\1/' || true)"
-fi
-VERSION="${RAW_VERSION#v}"
+RAW_VERSION="${QUARKBOX_VERSION:-2.1.0}"
+VERSION="${RAW_VERSION//\"/}"
+VERSION="${VERSION// /}"
+VERSION="${VERSION#v}"
 VERSION="${VERSION#V}"
 if [[ -z "$VERSION" ]]; then
   VERSION="2.1.0"
