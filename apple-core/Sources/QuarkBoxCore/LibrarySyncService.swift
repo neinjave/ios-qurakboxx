@@ -91,16 +91,16 @@ public enum LibrarySyncService {
             var d = store.serializeMediaItem(it)
             d.removeValue(forKey: "cover")
             d.removeValue(forKey: "coverLocal")
-            if var md = d["meta"] as? [String: Any] {
-                md.removeValue(forKey: "cover")
-                md.removeValue(forKey: "coverLocal")
-                d["meta"] = md
-            }
-            if let localPath = store.resolveLocalCoverPath(for: it), !localPath.isEmpty {
-                d["coverFile"] = URL(fileURLWithPath: localPath).lastPathComponent
-            }
-            itemsArr.append(d)
+           if var md = d["meta"] as? [String: Any] {
+            md.removeValue(forKey: "cover")
+            md.removeValue(forKey: "coverLocal")
+            d["meta"] = md
         }
+        if let localPath = store.resolveLocalCoverPath(for: it), !localPath.path.isEmpty {
+            d["coverFile"] = localPath.lastPathComponent
+        }
+        itemsArr.append(d)
+    }
 
         var progObj: [String: Any] = [:]
         for (k, v) in store.progress {
