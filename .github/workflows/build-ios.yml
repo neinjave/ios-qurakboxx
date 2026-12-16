@@ -1,0 +1,27 @@
+name: Build QuarkBox iOS IPA
+
+on:
+  workflow_dispatch:  # 允许你手动在网页上点击按钮来触发编译
+
+jobs:
+  build:
+    runs-on: macos-latest  # 使用 GitHub 提供的免费 macOS 环境
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4  # 获取你的源码
+
+      - name: Install XcodeGen
+        run: brew install xcodegen  # QuarkBox 的构建脚本依赖此工具
+
+      - name: Build iOS project
+        run: |
+          cd ios
+          chmod +x build-ios.sh
+          ./build-ios.sh  # 执行官方提供的构建脚本
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuarkBox-unsigned-ipa
+          path: ios/build/*.ipa  # 脚本默认的 IPA 输出路径
