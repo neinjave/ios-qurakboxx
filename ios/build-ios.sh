@@ -19,15 +19,7 @@ if [[ -z "$VERSION" ]]; then
   VERSION="2.1.0"
 fi
 
-if [[ -n "${QUARKBOX_BUILD_NUMBER:-}" ]]; then
-  BUILD_NUM="$QUARKBOX_BUILD_NUMBER"
-else
-  IFS='.' read -r V_MAJ V_MIN V_PAT _ <<< "$VERSION"
-  V_MAJ="${V_MAJ:-2}"
-  V_MIN="${V_MIN:-0}"
-  V_PAT="${V_PAT:-0}"
-  BUILD_NUM="$((10#${V_MAJ} * 100 + 10#${V_MIN} * 10 + 10#${V_PAT}))"
-fi
+BUILD_NUM="${QUARKBOX_BUILD_NUMBER:-210}"
 
 if ! command -v xcodegen >/dev/null 2>&1; then
   echo "[QuarkBox iOS] 未检测到 xcodegen，正在尝试通过 Homebrew 安装…"
