@@ -829,13 +829,18 @@ struct PlayerViewIOS: View {
         let pcSnap = currentFile.pickCode
         let qClient = app.quark
         let n115Client = app.net115
-        let refreshCb: (@Sendable () async -> String?)? = (!fidSnap.isEmpty || !pcSnap.isEmpty) ? {
-            if is115 {
-                return try? await n115Client.getDownloadUrlWithCookie(pickCode: pcSnap.isEmpty ? fidSnap : pcSnap, force: true).url
-            } else {
-                return try? await qClient.getDownloadUrl(fid: fidSnap, force: true)
+                let refreshCb: (@Sendable () async -> String?)?
+        if !fidSnap.isEmpty || !pcSnap.isEmpty {
+            refreshCb = {
+                if is115 {
+                    return try? await n115Client.getDownloadUrlWithCookie(pickCode: pcSnap.isEmpty ? fidSnap : pcSnap, force: true).url
+                } else {
+                    return try? await qClient.getDownloadUrl(fid: fidSnap, force: true)
+                }
             }
-        } : nil
+        } else {
+            refreshCb = nil
+        }
         let playUrlStr: String
         if isRaw, let proxied = LocalStreamProxy.shared.registerStream(
             remoteUrl: variant.url,
